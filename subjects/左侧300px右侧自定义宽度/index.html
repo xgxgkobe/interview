@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<!-- 
+    1、flexbox 布局 flex-grow: 1;
+    2、grid 布局 grid-template-columns: 300px 1fr;
+    3、calc 计算
+ -->
+<style>
+    .box {
+        height: 100vh;
+        /* display: flex; */
+        /* display: grid;
+        grid-template-columns: 300px 1fr */
+    }
+    .box-left {
+        width: 300px;
+        height: 100vh;
+        background-color: red;
+        float: left;
+    }
+    .box-right {
+        height: 100vh;
+        background-color: blue;
+        /* overflow: hidden; */
+        /* flex-grow: 1; */
+    }
+</style>
+<body>
+    <div class="box">
+        <div class="box-left"></div>
+        <div class="box-right"></div>
+    </div>
+</body>
+</html>

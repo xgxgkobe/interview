@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* CSS Reset 語法省略 */
+        .wrap {
+            width: 960px;
+            height: 100vh;
+            margin: auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            /* align-content: stretch; */
+            align-items: flex-start;
+        }
+
+        .item {
+            background-color: pink;
+            width: 30%;
+            margin-bottom: 10px;
+        }
+
+        .item-1 {
+            padding-top: 20px;
+            align-self: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="item item-1">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic, nulla!
+        </div>
+        <div class="item">
+            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Fuga dicta dolorum vel accusantium ea illum
+            corrupti debitis esse ducimus possimus.
+        </div>
+        <div class="item">
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ex quo esse placeat id. Consectetur, libero rerum!
+            Eveniet placeat laudantium atque voluptatibus soluta doloremque tempora praesentium officia. Autem ad
+            repellat eum?
+        </div>
+        <div class="item">
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ex quo esse placeat id. Consectetur, libero rerum!
+            Eveniet placeat laudantium atque voluptatibus soluta doloremque tempora praesentium officia. Autem ad
+            repellat eum?
+        </div>
+        <div class="item">
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ex quo esse placeat id. Consectetur, libero rerum!
+            Eveniet placeat laudantium atque voluptatibus soluta doloremque tempora praesentium officia. Autem ad
+            repellat eum?
+        </div>
+        <div class="item">
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ex quo esse placeat id. Consectetur, libero rerum!
+            Eveniet placeat laudantium atque voluptatibus soluta doloremque tempora praesentium officia. Autem ad
+            repellat eum?
+        </div>
+
+    </div>
+</body>
+<script>
+    var removeDuplicates = function (nums) {
+        let len = nums.length;
+        let slow = 0, mindum = 1, fast = 2;
+        while (len--) {
+            if (nums[slow] === nums[mindum] && nums[mindum] === nums[mindum + 1]) {
+                nums[++mindum] = nums[fast + 1];
+                slow++;
+            } else {
+                slow++;
+                mindum++;
+            }
+            fast++;
+        }
+        // nums.splice(slow);
+        console.log(nums);
+        return slow;
+    };
+    removeDuplicates([1, 1, 1, 2, 2, 3]);
+</script>
+
+</html>

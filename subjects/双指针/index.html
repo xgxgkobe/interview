@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let nums = [-1,0,1,2,-1,-4];
+        var threeSum = function(nums) {
+            nums = nums.sort((a, b) => a - b);
+            let left = 0; 
+            let right = nums.length - 1;
+            const ans = [];
+            const len = nums.length;
+            for (let i = 0; i < len; i ++) {
+                    left = i + 1;
+                    while (left < right) {
+                    const sum = nums[left] + nums[i] + nums[right];
+                    if (sum === 0) {
+                        ans.push([[nums[left], nums[i], nums[right]]]);
+                        right --;
+                        left ++;
+                    } 
+                    sum > 0 && right --;
+                    sum < 0 && left ++;
+                    }
+            }
+            return ans;
+        };
+        console.log(threeSum(nums));
+    </script>
+</body>
+</html>

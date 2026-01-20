@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id='but'>点击</button>
+</body>
+<script>
+    function throttle(func, delay) {
+            let lastTime = Date.now(); // 记录上次执行的时间
+
+            return function (...args) {
+                const context = this; // 保存当前的 this 上下文
+                const now = Date.now(); // 获取当前时间
+                console.log(now - lastTime);
+                // 如果距离上次执行的时间超过了 delay，则执行函数
+                if (now - lastTime >= delay) {
+                    func.apply(context, args); // 执行事件处理函数
+                    lastTime = now; // 更新上次执行的时间
+                }
+            };
+        }
+    
+    function debounce(func, delay) {
+            let timer = null;
+             console.log(this);
+            return function (...args) {
+                const context = this;
+               
+                if (timer) {
+                    clearTimeout(timer);
+                }
+                timer = setTimeout(() => {
+                    func.call(context, ...args); // 直接调用 func，this 可能丢失
+                }, delay);
+            };
+        }
+
+    const button = document.querySelector('#but');
+    button.addEventListener('click', throttle(function () {
+        console.log(this); // this 可能指向 window 或 undefined
+    }, 3000));
+</script>
+</html>

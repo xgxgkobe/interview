@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <div class="head">
+            <div class="eye"></div>
+            <div class="mouse"></div>
+        </div>
+    </div>
+    <div class="eye"></div>
+</body>
+<script>
+    // const dom = document.getElementsByClassName('eye');
+    document.myGetElementsByClassName = (className) => {
+        const domList = [];
+
+        const onJudge = dom => {
+           return dom.classList && dom.classList.contains(className);
+        }
+
+        const pushDom = (dom) => {
+            if (dom.childNodes.length) {
+                const childNodes = dom.childNodes;
+                for (let i = 0; i < childNodes.length; i++) {
+                    const childDom = childNodes[i];
+                    if (onJudge(childDom)) {
+                        domList.push(childDom);
+                    } else {
+                        pushDom(childDom);
+                    }
+                }
+            }
+        }
+        pushDom(document.body);
+        return domList;
+    }
+    console.log(document.myGetElementsByClassName('eye'));
+</script>
+</html>

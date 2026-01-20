@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+    <!-- 
+    createAttribute、createDocumentFragment、createTextNode、createElement、
+    querySelector、querySelectorAll、getElementsByClassName、getElementsByTagName、getElementsByName、
+    parentNode、childNodes、firstChild、lastChild、nextSibling、previousSibling、
+    setAttribute、removeChild
+    -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input
+        class="container"
+        id="container"
+        name="container" 
+        onblur="onBlur()"
+        onfocus="onFocus()"
+    />
+</body>
+<script>
+    let value = '';
+    const inputDom = document.getElementById('container');
+    console.dir(inputDom.nodeType);
+    const dataAttribute = document.createAttribute('placeholder');
+    dataAttribute.value = 21
+    document.getElementById("container").setAttributeNode(dataAttribute);
+    function onBlur() {
+        inputDom.value = value;
+    }
+    function onFocus () {
+        if (inputDom.value) {
+            dataAttribute.value = inputDom.value;
+            inputDom.value = '';
+            console.log(inputDom.placeholder);
+        }
+    }
+    inputDom.oninput = function(e) {
+        value = e.target.value;
+    }
+</script>
+</html>

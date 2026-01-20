@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>打印机效果</title>
+</head>
+<body>
+    <div class="container">
+        <h1>逐字打印和删除文字效果</h1>
+        <div class="text"></div>
+    </div>
+</body>
+<script>
+    const str = ['你好我是机器人simo', '有什么可以帮助你的吗', '我即将下线祝君安'];
+    const textDom = document.querySelector('.text');
+    const writeText = (text, delay = 200) => {
+        return new Promise(res => {
+            setTimeout(() => {
+                textDom.innerHTML += text;
+                res();
+            }, delay);
+        });
+    }
+
+    const main = async () => {
+        for (let i = 0; i < str.length; i++) {
+            writeText(i+1 + ':')
+            for (let j = 0; j < str[i].length; j++) {
+                await writeText(str[i].substr(j, 1));
+            }
+            console.log(textDom.innerHTML);
+            await writeText('<br>');
+        }
+    }
+    main();
+</script>
+</html>

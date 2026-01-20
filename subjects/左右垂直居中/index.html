@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<!-- 
+    1、使用绝对定位，top:50%; left:50%
+    2、使用弹性盒布局
+    3、使用网格布局
+    4、知道子元素宽高，可以使用绝对定位后，top:50%; left:50%，可以使用值为宽的一半和高的一半的负margin实现垂直水平居中
+    5、使用绝对定位后，top:0; left:0; right:0; bottom:0; margin:auto实现垂直水平居，不需要提前知道尺寸兼容性好
+ -->
+<style>
+    html, body {
+        padding: 0;
+        margin: 0;
+    }
+    body {
+        /* display: flex;
+        justify-content: center;
+        align-items: center; */
+        /* display: grid;
+        place-content: center; */
+        height: 100vh;
+        /* position: relative; */
+        display: flex;
+    }
+    .container {
+        /* width: 100px;
+        /* height: 100px; */
+        background: blue;
+        width: 300px;
+        height: 100px;
+        /* padding: 20px; */
+        /* position: absolute;
+        top: 50%;
+        left: 50%;
+        margin: -50px 0 0 -150px; */
+        /* left: 0;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        margin: auto;
+        position: absolute; */
+        margin: auto;
+    }
+</style>
+<body>
+    <div class="container">
+        
+    </div>
+</body>
+</html>
